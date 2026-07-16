@@ -5,6 +5,7 @@ instruction: |
   It requires a focused failing regression test or reproduction before implementation, expected failure confirmation, the smallest fix, a focused passing test, validation, design-doc-sync when the fix changes accepted behavior contracts, independent review, security-review, and a terminal-state closure stage.
   Run the stages in order.
   Read the task spec, bf.md Goal/Boundary, relevant discussion, confirmed project design docs, and host-runtime strategy before the first stage.
+  Read the work object's accepted architecture.md and align this task to it before the first stage; on conflict, record design drift and stop.
   Each stage must produce its named artifact or review result before the next stage starts.
   When design-doc sync, full validation, or security review is not required, record explicit not-applicable evidence.
   For claimed task work, the coordinator assigns regression reproduction, implementation, focused passing-test, validation, design-doc sync, and verification fixes to a host-compatible task driver; in Codex, that actor is a Codex subagent.

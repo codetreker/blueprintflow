@@ -72,12 +72,21 @@ defines them.
 
 BF requires discussion.md source coverage before `bf.md` authoring. The
 recorded discussion must contain source material for the future Goal,
-Requirement, Acceptance Criteria, Boundary, Task List rationale, and high-level
-design. `bf.md` and each task `spec.md` carry a high-level `## Design` section —
-the work's overall approach and each task's key approach — as design
-orientation, not detailed implementation design, which stays in the
-execution-stage design artifact. `bf.md` stays concise: it distills the recorded
-discussion into a contract without quoting or citing `discussion.md` by default.
+Requirement, Acceptance Criteria, Boundary, Task List rationale, and the overall
+architecture (module boundaries, data flow, call relationships). Each work object
+carries a dedicated `architecture.md` — the accepted overall architecture at
+orientation altitude, not detailed implementation design — which spec authoring
+writes, `bf-harness lint`/`accept` presence-gate (a work object cannot be
+accepted without a non-empty `architecture.md`), and every task's execution
+aligns to. `architecture.md` is a work-object-internal design authority: it is
+soft content-locked at accept, Spec Review verifies it as contract, and any
+execution-time contradiction is recorded as design drift and stopped — the same
+"design authority + drift-stop" posture BF applies to confirmed project design
+docs, scoped here to the work object. `bf.md`'s `## Design` is a short summary
+pointing to it; each task `spec.md` keeps a high-level `## Design` aligned to it,
+and detailed implementation design stays in the execution-stage design artifact.
+`bf.md` stays concise: it distills the recorded discussion into a contract
+without quoting or citing `discussion.md` by default.
 
 New BF work starts by bootstrapping `<state-home>/works/<bf-wo>/`: choose a
 readable id, create the directory, copy `templates/discussion.md`, and append

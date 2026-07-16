@@ -71,9 +71,9 @@ Prefer assistant-led proposals when the repo context gives enough signal to make
 ## Source Coverage Checklist
 
 Before moving to spec authoring, confirm source coverage in `discussion.md`.
-Recorded discussion must answer requirement, acceptance, out-of-scope boundary, important constraints or tradeoffs, evidence shape, remaining open questions or accepted proposals, and task-list rationale inputs.
+Recorded discussion must answer requirement, acceptance, out-of-scope boundary, important constraints or tradeoffs, evidence shape, overall architecture (module boundaries, data flow, call relationships), remaining open questions or accepted proposals, and task-list rationale inputs.
 
-Every bf.md section must be supportable from `discussion.md`: Goal, Requirement, Acceptance Criteria, Boundary, and Task List rationale. This is an authoring and review discipline, not a formatting requirement.
+Every bf.md section must be supportable from `discussion.md`: Goal, Requirement, Acceptance Criteria, Boundary, and Task List rationale. This is an authoring and review discipline, not a formatting requirement. The work object's `architecture.md` (the overall architecture) must likewise be supportable from `discussion.md`.
 
 Only confirmed user input or a confirmed or accepted proposal can support `bf.md`.
 Keep `bf.md` concise later; do not quote or cite discussion entries by default.

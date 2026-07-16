@@ -6,6 +6,7 @@ instruction: |
   It does not require red-first TDD for every feature task; use the bugfix pipeline when the task is a defect fix that needs strict regression red-green work.
   Run the stages in order.
   Read the task spec, bf.md Goal/Boundary, any relevant discussion, and confirmed project design docs before the first stage, along with the host-runtime strategy.
+  Read the work object's accepted architecture.md and align this task to it before the first stage; on conflict, record design drift and stop.
   Each stage must produce its named artifact or review result before the next stage starts.
   When design-doc sync, full validation, or security review is not required, record explicit not-applicable evidence.
   For claimed task work, the coordinator assigns non-review task work and verification fixes to a host-compatible task driver; in Codex, that actor is a Codex subagent.
@@ -23,6 +24,7 @@ stages:
       Produce the architecture proposal for this task before implementation design.
       Define the affected boundaries, public contracts, data/control flow, key tradeoffs, risks, and what stays out of scope.
       Keep the artifact specific enough for a reviewer to reject or approve before implementation design starts.
+      Elaborate the work object's accepted architecture.md; do not contradict its module boundaries, data flow, or call relationships. This stage's output is the task architecture proposal at artifacts/architecture.md, a distinct and more detailed artifact from the accepted work-object architecture.
 
   - id: architecture-review
     capability: design-review
@@ -33,6 +35,7 @@ stages:
       Record findings and signoff in artifacts/architecture-review.md.
       Use Blocker or High findings for unclear boundaries, unsafe coupling, missing contracts, or scope drift.
       The pipeline stops until those findings are fixed.
+      Reject any drift from the work object's accepted architecture.md: the task architecture proposal must elaborate it, not diverge from it.
 
   - id: implementation-design
     capability: system-architecture

@@ -7,6 +7,7 @@ instruction: |
   Run the eight stages in order: protocol-confirmation, verification-plan, environment-setup, verification-run, finding-adversarial-verification, environment-teardown, verification-report, terminal-state-closure.
   Each stage must produce its named artifact before the next stage starts.
   Read the task spec, bf.md Goal/Boundary, relevant discussion when the task contract is ambiguous, confirmed project design docs, and host-runtime strategy before the first stage.
+  Read the work object's accepted architecture.md and align this task to it before the first stage; on conflict, record design drift and stop.
   This pipeline is frontend and browser-first but tool-agnostic: name the project's own browser E2E tool such as Playwright or the project's equivalent, and name rich evidence shapes such as screenshots, traces, video, and console and network logs. Do not hard-code project-specific commands, ports, credentials, services, or startup scripts into this runtime artifact; keep runtime guidance repository-owned.
   Verification scope is selectable. Read the chosen scope from the task contract: either the full E2E suite or a named subset by feature, journey, tag, or path. The report states the coverage boundary explicitly so a narrow scoped pass is never mistaken for a whole-system pass.
   Stop conditions are limited to inability to verify: the E2E protocol is missing or incomplete, the environment cannot reach a ready state, or cleanup fails. Assertion pass or fail does not stop the pipeline.

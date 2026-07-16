@@ -7,6 +7,7 @@ instruction: |
 
   Run stages in order.
   Produce every named output artifact before moving to the next stage.
+  Read the work object's accepted architecture.md and align this task to it before the first stage; on conflict, record design drift and stop.
   Do not modify production code, tests, package metadata, runtime contracts, or generated outputs except for audit evidence requested by the task.
   If a command is unsafe, destructive, unavailable, too expensive, or outside the locked boundary, skip it and record skipped-command evidence with the reason and the lower-risk evidence used instead.
 

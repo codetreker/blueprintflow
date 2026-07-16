@@ -180,4 +180,21 @@ assert_json_field "$STDOUT" .ok false
 assert_match "$STDOUT" "PIPELINE_NOT_FOUND" "deleted local pipeline blocks accept via lint"
 cleanup
 
+# accept fails closed when architecture.md is missing (presence gate via validateWo)
+setup
+seed_mode_a_success "$BASE/works/clean-wo"
+rm -f "$BASE/works/clean-wo/architecture.md"
+STDOUT=$(node --input-type=module -e "
+  import('$REPO_ROOT/bin/lib/harness/cmd-accept.mjs').then(async (m) => {
+    process.stdout.write(JSON.stringify(await m.cmdAccept({
+      baseHome: '$BASE', woId: 'clean-wo', installDir: '$REPO',
+    })));
+  });
+")
+assert_json_field "$STDOUT" .ok false
+assert_match "$STDOUT" "lint failed" "accept lint-gate reason on missing architecture.md"
+assert_match "$STDOUT" "ARCHITECTURE_MISSING" "accept surfaces the missing-architecture code"
+grep -q "^State: Draft" "$BASE/works/clean-wo/bf.md" || fail "bf.md unexpectedly modified"
+cleanup
+
 pass

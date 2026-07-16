@@ -10,6 +10,7 @@ instruction: |
   When starting a role-bound actor, pass the role id and role instruction path, then require the actor to read its own role instruction before the stage instruction.
   Do not inline role instruction content; stop when the actor cannot read the role file.
   Produce each stage output before starting the next stage. Stop on Blocker or High review findings and rerun the affected stage before continuing.
+  Read the work object's accepted architecture.md and align this task to it before the first stage; on conflict, record design drift and stop.
 stages:
   - id: doc-root-discovery
     capability: system-architecture

@@ -170,6 +170,26 @@ export function validateWo(bundle) {
 
   validateIntegration(bf, bfPath, errors);
 
+  // Architecture authority presence gate (fail closed). Every work object must
+  // carry a non-empty architecture.md — the accepted work-object architecture
+  // that spec authoring writes and every task's execution aligns to. Presence
+  // and non-emptiness only, no content inspection. validateWo is the shared
+  // chokepoint of cmd-lint and cmd-accept, so both fail closed when it is absent.
+  const architecturePath = path.join(bundle.woPath, "architecture.md");
+  let architectureText = null;
+  try {
+    architectureText = fs.readFileSync(architecturePath, "utf8");
+  } catch {
+    architectureText = null;
+  }
+  if (architectureText === null || architectureText.trim().length === 0) {
+    errors.push({
+      code: "ARCHITECTURE_MISSING",
+      message: "work object is missing a non-empty architecture.md (the accepted work-object architecture, authored at spec and presence-gated at accept)",
+      ref: architecturePath,
+    });
+  }
+
   if (!packReg.packs.has(bf.frontmatter.Pack)) {
     errors.push({
       code: "PACK_NOT_FOUND",

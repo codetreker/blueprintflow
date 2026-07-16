@@ -190,4 +190,20 @@ assert_json_field "$STDOUT" .ok false
 assert_match "$STDOUT" "EVIDENCE_TEXT_EMPTY" "empty Evidence text detected"
 cleanup
 
+# a work object missing its architecture.md fails closed (presence gate)
+setup; copy_fixture clean-wo "$BASE/works/missing-architecture-wo"
+rm -f "$BASE/works/missing-architecture-wo/architecture.md"
+run_validate missing-architecture-wo
+assert_json_field "$STDOUT" .ok false
+assert_match "$STDOUT" "ARCHITECTURE_MISSING" "missing architecture.md detected"
+cleanup
+
+# an empty architecture.md also fails closed (non-emptiness, not just presence)
+setup; copy_fixture clean-wo "$BASE/works/empty-architecture-wo"
+: > "$BASE/works/empty-architecture-wo/architecture.md"
+run_validate empty-architecture-wo
+assert_json_field "$STDOUT" .ok false
+assert_match "$STDOUT" "ARCHITECTURE_MISSING" "empty architecture.md detected"
+cleanup
+
 pass

@@ -5,6 +5,7 @@ instruction: |
   It requires scope-plan, implementation, validation, independent code-review, security-review, and terminal-state closure.
   Run the stages in order.
   Read the task spec, bf.md Goal/Boundary, relevant discussion when the task contract is ambiguous, confirmed project design docs, and host-runtime strategy before the first stage.
+  Read the work object's accepted architecture.md and align this task to it before the first stage; on conflict, record design drift and stop.
   Each stage must produce its named artifact or review result before the next stage starts.
   The scope-plan stage must confirm the task fits this lightweight pipeline before implementation starts.
   Escalate to the full feature pipeline before implementation when scope, risk, design impact, validation evidence, dependency exposure, security exposure, migration concerns, or acceptance criteria need design-first review.

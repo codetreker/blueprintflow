@@ -97,4 +97,19 @@ printf "%s\n" "$STDOUT" | grep -E ' +$' >/dev/null && fail "trailing whitespace 
 unset BF_HOME BF_INSTALL_DIR
 rm -rf "$REPO" "$BASE"
 
+# lint fails closed when architecture.md is missing (presence gate)
+setup_repo; setup_base
+copy_fixture clean-wo "$BASE/works/clean-wo"
+rm -f "$BASE/works/clean-wo/architecture.md"
+STDOUT=$(node --input-type=module -e "
+  import('$REPO_ROOT/bin/lib/harness/cmd-lint.mjs').then(async (m) => {
+    process.stdout.write(JSON.stringify(await m.cmdLint({
+      baseHome: '$BASE', woId: 'clean-wo', installDir: '$REPO',
+    })));
+  });
+")
+assert_json_field "$STDOUT" .ok false
+assert_match "$STDOUT" "ARCHITECTURE_MISSING" "lint fails closed on missing architecture.md"
+rm -rf "$REPO" "$BASE"
+
 pass

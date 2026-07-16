@@ -53,7 +53,7 @@ accepted boundary.
 
 ## Design
 
-High-level design discussion for the work as a whole — orientation, not detailed implementation design. State the overall solution shape and the key cross-cutting decisions that justify the task breakdown: the main approach, the major components or areas touched and how they fit together, and the significant alternatives weighed with the reason for the chosen direction. Length scales with the work — brief for a small change, fuller for a complex one; size it to the actual scope, not a fixed length. Stay at the altitude that explains *why these tasks*; leave exact files, interfaces, flags, and implementation sequence to each task's execution-stage design.
+A short high-level summary that points to the work object's `architecture.md`. The full overall architecture — module boundaries, data flow, and call relationships — lives in `architecture.md`, which spec authoring writes, accept presence-checks, and every task's execution aligns to. Keep this section to a sentence or two of orientation; do not inline the full architecture here or descend into implementation design.
 
 ## Task List
 

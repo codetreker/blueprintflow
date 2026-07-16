@@ -4,6 +4,7 @@ instruction: |
   Use this pipeline when runtime-facing feature work needs local E2E verification but the target repository lacks a reusable E2E protocol.
   Run the stages in order.
   Each stage must produce its named artifact before the next stage starts.
+  Read the work object's accepted architecture.md and align this task to it before the first stage; on conflict, record design drift and stop.
   Prefer one stable command or one stable script that owns the local E2E lifecycle: start the environment, wait until ready, run verification, and clean up processes, ports, temporary data, and other local resources.
   Do not add dependencies, scripts, orchestration, persistent project instructions, credentials, services, or broader setup scope before the user-confirmation stage records explicit confirmation.
   Keep runtime guidance repository-owned. Do not encode project-specific commands, ports, credentials, services, or startup scripts into BF reusable runtime artifacts.
